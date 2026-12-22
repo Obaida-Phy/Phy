@@ -44,11 +44,7 @@ margin-top:30px; padding-top:15px; border-top:1px solid var(--border); font-size
 <div id="semesterChooser" class="semester-landing">
   <div class="landing-glow glow-one"></div><div class="landing-glow glow-two"></div>
   <div class="landing-content">
-    <div class="landing-department-head">
-  <div class="head-title">رئيس مجلس القسم</div>
-  <div class="head-name">أ.د/ منال مكرم سعد</div>
-</div>
-        <div class="dept-mark"><span class="atom-icon">⚛</span><span>كلية العلوم <i>•</i> قسم الفيزياء</span></div>
+     <div class="dept-mark"><span class="atom-icon">⚛</span><span>كلية العلوم <i>•</i> قسم الفيزياء</span></div>
     <div class="landing-heading">
   <div class="eyebrow">PHYSICS DEPARTMENT <span></span> TA HOURS CALCULATOR</div>
 
@@ -57,23 +53,14 @@ margin-top:30px; padding-top:15px; border-top:1px solid var(--border); font-size
   <p> حساب وتنظيم الساعات العملية<br>اختر الفصل الدراسي للبدء في إعداد النتائج.</p>
 </div>
 
-<div class="landing-department-head">
-  <div class="head-title">رئيس مجلس القسم</div>
-  <div class="head-name">أ.د/ منال مكرم سعد</div>
-</div>
-
-<div class="semester-cards">
-      <h1>حساب ساعات<br><em>الهيئة المعاونة</em></h1>
-      <p> حساب وتنظيم الساعات العملية<br>اختر الفصل الدراسي للبدء في إعداد النتائج.</p>
-    </div>
-    <div class="semester-cards">
+   <div class="semester-cards">
       <button class="semester-card first" onclick="selectSemester(1)">
-        <span class="card-number">(1) / SEMESTER</span><span class="semester-symbol">Ⅰ</span>
+        <span class="card-number">(1) SEMESTER</span><span class="semester-symbol">Ⅰ</span>
         <span class="semester-title">الفصل الدراسي الأول</span><span class="semester-sub">Fall</span>
         <span class="card-action">حساب الساعات <b>←</b></span>
       </button>
       <button class="semester-card second" onclick="selectSemester(2)">
-        <span class="card-number">(2) / SEMESTER</span><span class="semester-symbol">Ⅱ</span>
+        <span class="card-number">(2) SEMESTER</span><span class="semester-symbol">Ⅱ</span>
         <span class="semester-title">الفصل الدراسي الثاني</span><span class="semester-sub">Spring</span>
         <span class="card-action">حساب الساعات <b>←</b></span>
       </button>
@@ -83,7 +70,8 @@ margin-top:30px; padding-top:15px; border-top:1px solid var(--border); font-size
 </div>
 <div id="calcApp" style="display:none;">
 <div class="container">
-       <div class="header"> <h1>حساب ساعات الهيئة المعاونة - قسم الفيزياء</h1><p id="semesterTitle"></p> </div>
+    <div class="header">
+    <h1>حساب ساعات الهيئة المعاونة - قسم الفيزياء - <span id=semesterTitle></span></h1></div>
 <div class="actions"><button class="reset" onclick="backToSemester()">العودة لاختيار الترم</button></div>
 <div class="card">
 
@@ -234,6 +222,7 @@ margin-top:30px; padding-top:15px; border-top:1px solid var(--border); font-size
      { level:"كمبيوتر - منفرد", lab:"ف247", e:1, f:2, g:2 },
      { level:"السكاشن", lab:"-", e:42, f:2, g:1 }, 
      { level:"الإرشاد الأكاديمي", lab:"-", e:1, f:2, g:11 } ];
+  
   const rowsSecond = [ { level:"المستوى الأول - ترم أول", lab:"ف101", e:0, f:2, g:4 }, 
      { level:"المستوى الأول - ترم ثاني", lab:"ف102", e:25, f:2, g:4 }, 
      { level:"المستوى الثاني - ترم أول", lab:"ف201", e:0, f:4, g:4 }, 
