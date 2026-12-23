@@ -1,284 +1,945 @@
-<!DOCTYPE html> <html lang="ar" dir="rtl"> 
-  <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-  <title>حساب ساعات الهيئة المعاونة - قسم الفيزياء</title> 
-  
-<style> :root{ --primary:#173f67; --secondary:#eef4f9; --border:#d5dee7; --text:#1f2933 } 
-   *{ box-sizing:border-box; font-family:"Times New Roman", Times, serif; } 
-   body{ margin:0; background:#f5f7fa; color:var(--text); font-family:"Times New Roman", Times, serif; } 
-   .container{ max-width:1250px; margin:25px auto; padding:0 15px; } 
-   .header{ background:linear-gradient(135deg,#173f67,#28658f); color:#fff; border-radius:16px; padding:25px; text-align:center; 
-  
-box-shadow:0 6px 18px #0001; } .header h1{ margin:0 0 8px; font-size:28px; } .header p{ margin:0; opacity:.9; } 
-  .card{ background:#fff; border-radius:14px; margin-top:18px; padding:18px; box-shadow:0 3px 14px #00000010; } 
-  .table-wrap{ overflow-x:auto; } table{ width:100%; border-collapse:collapse; min-width:850px; } 
-   th,td{ border:1px solid var(--border); padding:10px; text-align:center; } 
-   th{ background:var(--primary); color:#fff; font-weight:700; } .group td{ background:var(--secondary); 
 
-                                                                           font-weight:700; color:var(--primary); } input{ width:100%; min-width:85px; padding:8px; border:1px solid #b9c6d2; 
-border-radius:7px; text-align:center; font-size:15px; font-family:"Times New Roman", Times, serif; } 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حساب ساعات الهيئة المعاونة - قسم الفيزياء</title>
 
-input:focus{ outline:2px solid #9cc4e3; border-color:#4d8fbe; }
-input.readonly{ background:#e9ecef; color:#495057; cursor:not-allowed; border-color:#c8cdd2; } 
-  .calc{ font-weight:bold; background:#f8fafc; } .results{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); 
-  gap:13px; } .result{ background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:16px; text-align:center; } 
-  .label{ font-size:14px; color:#64748b; margin-bottom:8px; } .value{ font-size:25px; font-weight:700; color:var(--primary); } 
-  .actions{ text-align:center; margin-top:18px; } button{ border:0; border-radius:8px; padding:11px 20px; margin:4px; cursor:pointer;
+<style>
+:root{
+  --primary:#173f67;
+  --secondary:#eef4f9;
+  --border:#d5dee7;
+  --text:#1f2933;
+}
 
-font-size:15px; background:var(--primary); color:white; font-family:"Times New Roman", Times, serif; } 
-button.reset{ background:#687684; } .department-head{ direction:rtl; text-align:left; 
-margin-top:30px; padding-top:15px; border-top:1px solid var(--border); font-size:18px; line-height:1.8; } 
-.department-head .title{ font-weight:bold; color:var(--primary); } .department-head .name{ font-weight:bold; }
-    
-    
-    @media print{ body{ background:#fff; } .actions{ display:none; } .card, .header{ box-shadow:none; } input{ border:0; } 
-      .header{ color:#000; background:#fff; } .readonly{ background:#fff !important; } } 
+*{
+  box-sizing:border-box;
+  font-family:"Times New Roman",Times,serif;
+}
+
+body{
+  margin:0;
+  background:#f5f7fa;
+  color:var(--text);
+}
+
+.container{
+  max-width:1250px;
+  margin:25px auto;
+  padding:0 15px;
+}
+
+.header{
+  background:linear-gradient(135deg,#173f67,#28658f);
+  color:#fff;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 6px 18px #0001;
+}
+
+.header h1{
+  margin:0 0 8px;
+  font-size:28px;
+}
+
+.header p{
+  margin:0;
+  opacity:.9;
+}
+
+.card{
+  background:#fff;
+  border-radius:14px;
+  margin-top:18px;
+  padding:18px;
+  box-shadow:0 3px 14px #00000010;
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
+}
+
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:center;
+}
+
+th{
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+}
+
+.group td{
+  background:var(--secondary);
+  font-weight:700;
+  color:var(--primary);
+}
+
+input{
+  width:100%;
+  min-width:85px;
+  padding:8px;
+  border:1px solid #b9c6d2;
+  border-radius:7px;
+  text-align:center;
+  font-size:15px;
+}
+
+input:focus{
+  outline:2px solid #9cc4e3;
+  border-color:#4d8fbe;
+}
+
+input.readonly{
+  background:#e9ecef;
+  color:#495057;
+  cursor:not-allowed;
+  border-color:#c8cdd2;
+}
+
+.calc{
+  font-weight:bold;
+  background:#f8fafc;
+}
+
+.results{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:13px;
+}
+
+.result{
+  background:#f8fafc;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:16px;
+  text-align:center;
+}
+
+.label{
+  font-size:14px;
+  color:#64748b;
+  margin-bottom:8px;
+}
+
+.value{
+  font-size:25px;
+  font-weight:700;
+  color:var(--primary);
+}
+
+.actions{
+  text-align:center;
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 20px;
+  margin:4px;
+  cursor:pointer;
+  font-size:15px;
+  background:var(--primary);
+  color:white;
+  transition:background .2s,transform .2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  background:#28658f;
+}
+
+button.reset{
+  background:#687684;
+}
+
+button.reset:hover{
+  background:#4d5b68;
+}
+
+button.back{
+  background:#9a7840;
+}
+
+button.back:hover{
+  background:#7f612f;
+}
+
+.department-head{
+  direction:rtl;
+  text-align:left;
+  margin-top:30px;
+  padding-top:15px;
+  border-top:1px solid var(--border);
+  font-size:18px;
+  line-height:1.8;
+}
+
+.department-head .title{
+  font-weight:bold;
+  color:var(--primary);
+}
+
+.department-head .name{
+  font-weight:bold;
+}
+
 /* Professional semester selection screen */
-.semester-landing{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:38px 20px;background:radial-gradient(ellipse at 15% 10%,#1e5275 0%,transparent 38%),radial-gradient(ellipse at 90% 85%,#12344e 0%,transparent 40%),linear-gradient(145deg,#071827,#102c43 55%,#071827);color:#fff}
-.semester-landing:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
-.landing-glow{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}.glow-one{width:330px;height:330px;border:1px solid #66c7ed25;top:-120px;left:-90px;box-shadow:0 0 0 35px #66c7ed08,0 0 0 75px #66c7ed05}.glow-two{width:260px;height:260px;border:1px solid #d6b76b22;bottom:-100px;right:-60px;box-shadow:0 0 0 30px #d6b76b08,0 0 0 65px #d6b76b05}
-.landing-content{width:min(100%,970px);position:relative;z-index:1}.dept-mark{display:flex;align-items:center;gap:12px;color:#b9d2e2;font-size:16px;font-weight:bold;letter-spacing:.2px}.dept-mark i{color:#d8b96c;font-style:normal}.atom-icon{width:40px;height:40px;border:1px solid #8bb5cf66;border-radius:12px;display:grid;place-items:center;color:#d9bd77;font-size:25px;background:#ffffff08}
-.landing-heading{text-align:center;margin:55px 0 40px}.eyebrow{font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:#9cbdd2;display:flex;align-items:center;justify-content:center;gap:12px}.eyebrow span{width:28px;height:1px;background:#c7a65e}.landing-heading h1{font-size:clamp(36px,6vw,62px);line-height:1.22;margin:20px 0 18px;font-weight:800;color:#f7fbff}.landing-heading h1 em{font-style:normal;color:#d9bd77}.landing-heading p{color:#b5c8d6;font-size:18px;line-height:1.9;margin:0}
-.semester-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.semester-card{position:relative;min-height:235px;border:1px solid #ffffff24;border-radius:22px;padding:27px 30px;text-align:right;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;background:linear-gradient(145deg,#ffffff12,#ffffff05);color:#fff;transition:transform .25s,border-color .25s,background .25s;box-shadow:0 18px 45px #0002}.semester-card:hover{transform:translateY(-6px);border-color:#d9bd7788;background:linear-gradient(145deg,#ffffff1d,#ffffff08)}.semester-card:focus-visible{outline:3px solid #d9bd77;outline-offset:3px}.card-number{font-family:Arial,sans-serif;letter-spacing:2px;font-size:11px;color:#9cbdd2}.semester-symbol{position:absolute;left:26px;top:20px;font-size:72px;line-height:1;color:#ffffff0b;font-weight:bold}.semester-title{font-size:30px;font-weight:bold;margin-top:27px;color:#fff}.semester-sub{font-size:15px;color:#a9c0d0;margin-top:8px}.card-action{display:flex;align-items:center;gap:15px;margin-top:auto;padding-top:22px;color:#d9bd77;font-size:15px}.card-action b{font-size:20px;transition:transform .2s}.semester-card:hover .card-action b{transform:translateX(-5px)}.landing-footer{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:35px;color:#7895aa;font-size:13px}.footer-line{height:1px;width:45px;background:#ffffff20}
-@media(max-width:600px){.semester-landing{padding:28px 16px}.landing-heading{margin:40px 0 28px}.landing-heading p{font-size:16px}.semester-cards{grid-template-columns:1fr;gap:14px}.semester-card{min-height:190px;padding:23px}.semester-title{margin-top:20px;font-size:26px}.semester-symbol{font-size:60px}.landing-footer{font-size:11px;gap:9px}.footer-line{width:20px}.dept-mark{font-size:14px}}
-</style> </head> <body>
-<div id="semesterChooser" class="semester-landing">
-  <div class="landing-glow glow-one"></div><div class="landing-glow glow-two"></div>
-  <div class="landing-content">
-     <div class="dept-mark"><span class="atom-icon">⚛</span><span>كلية العلوم - جامعة القاهرة <i>•</i> قسم الفيزياء</span></div>
-    <div class="landing-heading">
-  <div class="eyebrow">PHYSICS DEPARTMENT <span></span> TA HOURS CALCULATOR</div>
 
-  <h1>حساب ساعات<br><em>الهيئة المعاونة</em></h1>
+.semester-landing{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:38px 20px 100px;
+  background:
+    radial-gradient(ellipse at 15% 10%,#1e5275 0%,transparent 38%),
+    radial-gradient(ellipse at 90% 85%,#12344e 0%,transparent 40%),
+    linear-gradient(145deg,#071827,#102c43 55%,#071827);
+  color:#fff;
+}
 
-  <p> حساب وتنظيم الساعات العملية<br>اختر الفصل الدراسي للبدء في إعداد النتائج.</p>
-</div>
+.semester-landing:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    linear-gradient(#ffffff08 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
 
-   <div class="semester-cards">
-      <button class="semester-card first" onclick="selectSemester(1)">
-        <span class="card-number">(1) SEMESTER</span><span class="semester-symbol">Ⅰ</span>
-        <span class="semester-title">الفصل الدراسي الأول</span><span class="semester-sub">Fall</span>
-        <span class="card-action">حساب الساعات <b>←</b></span>
-      </button>
-      <button class="semester-card second" onclick="selectSemester(2)">
-        <span class="card-number">(2) SEMESTER</span><span class="semester-symbol">Ⅱ</span>
-        <span class="semester-title">الفصل الدراسي الثاني</span><span class="semester-sub">Spring</span>
-        <span class="card-action">حساب الساعات <b>←</b></span>
-      </button>
-    </div>
-    <div class="landing-footer"><span class="footer-line"></span><span>نظام حساب الساعات العملية للهيئة المعاونة</span><span class="footer-line"></span></div>
-  </div>
-</div>
-<div id="calcApp" style="display:none;">
-<div class="container">
-    <div class="header">
-    <h1>حساب ساعات الهيئة المعاونة - قسم الفيزياء - <span id=semesterTitle></span></h1></div>
-<div class="actions"><button class="reset" onclick="backToSemester()">العودة لاختيار الترم</button></div>
-<div class="card">
+.landing-glow{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(2px);
+  pointer-events:none;
+}
 
-  
-  <div class="table-wrap">
+.glow-one{
+  width:330px;
+  height:330px;
+  border:1px solid #66c7ed25;
+  top:-120px;
+  left:-90px;
+  box-shadow:0 0 0 35px #66c7ed08,0 0 0 75px #66c7ed05;
+}
 
-  <table>
+.glow-two{
+  width:260px;
+  height:260px;
+  border:1px solid #d6b76b22;
+  bottom:-100px;
+  right:-60px;
+  box-shadow:0 0 0 30px #d6b76b08,0 0 0 65px #d6b76b05;
+}
 
-    <thead>
-      <tr>
-        <th>المستوى</th>
-        <th>المعامل</th>
-        <th>عدد المعامل أسبوعياً</th>
-        <th>ساعات المعمل الواحد</th>
-        <th>الهيئة المعاونة في المعمل الواحد</th>
-        <th>ساعات المعمل الكلية</th>
-      </tr>
-    </thead>
+.landing-content{
+  width:min(100%,970px);
+  position:relative;
+  z-index:1;
+}
 
-    <tbody id="tbody"></tbody>
+.dept-mark{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#b9d2e2;
+  font-size:16px;
+  font-weight:bold;
+  letter-spacing:.2px;
+}
 
-  </table>
+.dept-mark i{
+  color:#d8b96c;
+  font-style:normal;
+}
 
-</div>
+.atom-icon{
+  width:40px;
+  height:40px;
+  border:1px solid #8bb5cf66;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#d9bd77;
+  font-size:25px;
+  background:#ffffff08;
+}
 
-</div> 
-  <div class="card">
-<h2>النتائج النهائية</h2>
+.landing-heading{
+  text-align:center;
+  margin:55px 0 40px;
+}
 
-<div class="results">
+.eyebrow{
+  font-family:Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#9cbdd2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
 
-  <div class="result">
+.eyebrow span{
+  width:28px;
+  height:1px;
+  background:#c7a65e;
+}
 
-    <div class="label">
-      عدد الهيئة المعاونة الكلي
-    </div>
+.landing-heading h1{
+  font-size:clamp(36px,6vw,62px);
+  line-height:1.22;
+  margin:20px 0 18px;
+  font-weight:800;
+  color:#f7fbff;
+}
 
-    <input
-      type="number"
-      id="staffInput"
-      value="28"
-      min="1"
-      step="1"
-      oninput="calc()"
-    >
+.landing-heading h1 em{
+  font-style:normal;
+  color:#d9bd77;
+}
 
-  </div>
+.landing-heading p{
+  color:#b5c8d6;
+  font-size:18px;
+  line-height:1.9;
+  margin:0;
+}
 
+.semester-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
 
-  <div class="result">
+.semester-card{
+  position:relative;
+  min-height:235px;
+  border:1px solid #ffffff24;
+  border-radius:22px;
+  padding:27px 30px;
+  text-align:right;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  overflow:hidden;
+  background:linear-gradient(145deg,#ffffff12,#ffffff05);
+  color:#fff;
+  transition:transform .25s,border-color .25s,background .25s;
+  box-shadow:0 18px 45px #0002;
+}
 
-    <div class="label">
-      عدد الساعات الكلي
-    </div>
+.semester-card:hover{
+  transform:translateY(-6px);
+  border-color:#d9bd7788;
+  background:linear-gradient(145deg,#ffffff1d,#ffffff08);
+}
 
-    <div class="value" id="total">
-      0
-    </div>
+.semester-card:focus-visible{
+  outline:3px solid #d9bd77;
+  outline-offset:3px;
+}
 
-  </div>
+.card-number{
+  font-family:Arial,sans-serif;
+  letter-spacing:2px;
+  font-size:11px;
+  color:#9cbdd2;
+}
 
+.semester-symbol{
+  position:absolute;
+  left:26px;
+  top:20px;
+  font-size:72px;
+  line-height:1;
+  color:#ffffff0b;
+  font-weight:bold;
+}
 
-  <div class="result">
+.semester-title{
+  font-size:30px;
+  font-weight:bold;
+  margin-top:27px;
+  color:#fff;
+}
 
-    <div class="label">
-      عدد ساعات الفرد الواحد
-    </div>
+.semester-sub{
+  font-size:15px;
+  color:#a9c0d0;
+  margin-top:8px;
+}
 
-    <div class="value" id="perPerson">
-      0
-    </div>
+.card-action{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:auto;
+  padding-top:22px;
+  color:#d9bd77;
+  font-size:15px;
+}
 
-  </div>
+.card-action b{
+  font-size:20px;
+  transition:transform .2s;
+}
 
+.semester-card:hover .card-action b{
+  transform:translateX(-5px);
+}
 
-  <div class="result">
+.landing-footer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:35px;
+  color:#7895aa;
+  font-size:13px;
+}
 
-    <div class="label">
-      تقريب الساعات
-    </div>
+.footer-line{
+  height:1px;
+  width:45px;
+  background:#ffffff20;
+}
 
-    <input
-      type="number"
-      id="roundedInput"
-      value="22"
-      min="0"
-      step="1"
-      oninput="calc()"
-    >
+/* Department head on the lower left of landing page */
 
-  </div>
+.landing-president{
+  position:absolute;
+  left:28px;
+  bottom:22px;
+  z-index:2;
+  direction:rtl;
+  text-align:left;
+  color:#d9bd77;
+  font-size:15px;
+  line-height:1.8;
+  border-right:2px solid #d9bd77;
+  padding-right:12px;
+}
 
-    <div class="result">
+.landing-president .president-title{
+  color:#a9c0d0;
+  font-size:14px;
+}
 
-    <div class="label">
-      فرق الساعات
-    </div>
+.landing-president .president-name{
+  font-weight:bold;
+  color:#f0d99d;
+}
 
-    <div class="value" id="difference">
-      0
-    </div>
+/* Responsive design */
 
-  </div>
-
-</div>
-
-
-<div class="department-head">
-
-  <div class="title">
-    رئيس مجلس القسم
-  </div>
-
-  <div class="name">
-    أ.د/ منال مكرم سعد
-  </div>
-
-</div>
-
-
-<div class="actions">
-
-  <button onclick="window.print()">
-    طباعة النتائج
-  </button>
-
-  <button class="reset" onclick="resetData()">
-    إرجاع القيم الأصلية
-  </button>
-
-</div>
-
-</div> </div> <script> 
-  
-  const rowsFirst = [ { level:"المستوى الأول - ترم أول", lab:"ف101", e:25, f:2, g:4 }, 
-     { level:"المستوى الأول - ترم ثاني", lab:"ف102", e:0, f:2, g:4 }, 
-     { level:"المستوى الثاني - ترم أول", lab:"ف201", e:10, f:4, g:4 }, 
-     { level:"المستوى الثاني - ترم ثاني", lab:"ف202", e:0, f:4, g:4 }, 
-     { level:"المستوى الثالث - منفرد ترم أول", lab:"ف303", e:1, f:6, g:3 }, 
-     { level:"المستوى الثالث - مزدوج ترم أول", lab:"ف301", e:8, f:4, g:3 }, 
-     { level:"المستوى الثالث - منفرد ترم ثاني", lab:"ف304", e:0, f:6, g:3 },
-     { level:"المستوى الثالث - مزدوج ترم ثاني", lab:"ف302", e:0, f:4, g:3 }, 
-     { level:"المستوى الرابع - سوليد منفرد", lab:"ف403", e:1, f:6, g:2 }, 
-     { level:"المستوى الرابع - نووية منفرد", lab:"ف404", e:0, f:6, g:2 }, 
-     { level:"المستوى الرابع - سوليد مزدوج", lab:"ف402", e:3, f:4, g:2 }, 
-     { level:"المستوى الرابع - نووية مزدوج", lab:"ف401", e:3, f:4, g:2 },
-     { level:"++C", lab:"ف245", e:4, f:2, g:2 }, 
-     { level:"كمبيوتر - منفرد", lab:"ف247", e:1, f:2, g:2 },
-     { level:"السكاشن", lab:"-", e:42, f:2, g:1 }, 
-     { level:"الإرشاد الأكاديمي", lab:"-", e:1, f:2, g:11 } ];
-  
-  const rowsSecond = [ { level:"المستوى الأول - ترم أول", lab:"ف101", e:0, f:2, g:4 }, 
-     { level:"المستوى الأول - ترم ثاني", lab:"ف102", e:25, f:2, g:4 }, 
-     { level:"المستوى الثاني - ترم أول", lab:"ف201", e:0, f:4, g:4 }, 
-     { level:"المستوى الثاني - ترم ثاني", lab:"ف202", e:10, f:4, g:4 }, 
-     { level:"المستوى الثالث - منفرد ترم أول", lab:"ف303", e:0, f:6, g:3 }, 
-     { level:"المستوى الثالث - مزدوج ترم أول", lab:"ف301", e:0, f:4, g:3 }, 
-     { level:"المستوى الثالث - منفرد ترم ثاني", lab:"ف304", e:1, f:6, g:3 },
-     { level:"المستوى الثالث - مزدوج ترم ثاني", lab:"ف302", e:8, f:4, g:3 }, 
-     { level:"المستوى الرابع - سوليد منفرد", lab:"ف403", e:0, f:6, g:2 }, 
-     { level:"المستوى الرابع - نووية منفرد", lab:"ف404", e:1, f:6, g:2 }, 
-     { level:"المستوى الرابع - سوليد مزدوج", lab:"ف402", e:3, f:4, g:2 }, 
-     { level:"المستوى الرابع - نووية مزدوج", lab:"ف401", e:3, f:4, g:2 },
-     { level:"++C", lab:"ف245", e:4, f:2, g:2 }, 
-     { level:"كمبيوتر - منفرد", lab:"ف247", e:0, f:2, g:2 },
-     { level:"السكاشن", lab:"-", e:42, f:2, g:1 }, 
-     { level:"الإرشاد الأكاديمي", lab:"-", e:1, f:2, g:11 } ];
-  let rows = [];
-  
-  let original = [];
-  function selectSemester(term){
-    rows = JSON.parse(JSON.stringify(term === 1 ? rowsFirst : rowsSecond));
-    original = JSON.parse(JSON.stringify(rows));
-    document.getElementById("semesterTitle").textContent = term === 1 ? "الترم الأول" : "الترم الثاني";
-    document.getElementById("semesterChooser").style.display = "none";
-    document.getElementById("calcApp").style.display = "block";
-    build();
+@media(max-width:600px){
+  .semester-landing{
+    padding:28px 16px 120px;
   }
-  function backToSemester(){
-    document.getElementById("calcApp").style.display = "none";
-    document.getElementById("semesterChooser").style.display = "block";
-  } 
-  function build(){ const tbody = document.getElementById("tbody"); tbody.innerHTML = ""; 
-  rows.forEach((r,i)=>{ const tr = document.createElement("tr"); if(r.level){ tr.className = "group"; } 
-  tr.innerHTML = ` <td> ${r.level} </td> <td> ${r.lab} </td> 
-  <td> <input type="number" step="any" value="${r.e}" data-i="${i}" data-k="e" > </td> 
-  <td> <input type="number" step="any" value="${r.f}" data-i="${i}" data-k="f" class="readonly" readonly tabindex="-1" > </td> 
-  <td> <input type="number" step="any" value="${r.g}" data-i="${i}" data-k="g" > </td> 
-  <td class="calc" id="h${i}" > 0 </td> `; tbody.appendChild(tr); }); 
-  document .querySelectorAll( "input[data-k='e'], input[data-k='g']" ) .forEach( x => x.addEventListener("input",calc) ); calc(); }
-  function val(i,k){ const x = document.querySelector( `input[data-i="${i}"][data-k="${k}"]` ); return Number(x.value) || 0; }
-  function fmt(x){ if( Math.abs( x - Math.round(x) ) < 1e-10 ){ return String( Math.round(x) ); } return x .toFixed(4) .replace(/0+$/,"") .replace(/\.$/,""); }
-  function calc(){ let total = 0; 
-  rows.forEach((r,i)=>{ const h = val(i,"e") * val(i,"f") * val(i,"g"); document.getElementById("h"+i) .textContent = fmt(h); total += h; });
-  const staff = Number( document.getElementById("staffInput").value ) || 0;
-  const roundedHours = Number( document.getElementById("roundedInput").value ) || 0;
-  const per = staff > 0 ? total / staff : 0; 
-  const target = roundedHours * staff;
-  const difference = (roundedHours * staff) - total;
-                  
-     document.getElementById("total") .textContent = fmt(total); 
-     document.getElementById("perPerson") .textContent = fmt(per); 
-     document.getElementById("difference") .textContent = fmt(difference); }
-  
-  function resetData(){ rows.splice( 0, rows.length, ...JSON.parse( JSON.stringify(original) ) );
-  document.getElementById("staffInput") .value = 28; 
-  document.getElementById("roundedInput") .value = 22; 
-  
-  build(); }
-  </script> </body> </html>
+
+  .landing-heading{
+    margin:40px 0 28px;
+  }
+
+  .landing-heading p{
+    font-size:16px;
+  }
+
+  .semester-cards{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .semester-card{
+    min-height:190px;
+    padding:23px;
+  }
+
+  .semester-title{
+    margin-top:20px;
+    font-size:26px;
+  }
+
+  .semester-symbol{
+    font-size:60px;
+  }
+
+  .landing-footer{
+    font-size:11px;
+    gap:9px;
+  }
+
+  .footer-line{
+    width:20px;
+  }
+
+  .dept-mark{
+    font-size:14px;
+  }
+
+  .landing-president{
+    left:16px;
+    bottom:12px;
+    font-size:13px;
+  }
+
+  .landing-president .president-title{
+    font-size:12px;
+  }
+
+  .actions button{
+    padding:10px 14px;
+    font-size:14px;
+  }
+}
+
+/* Print settings */
+
+@media print{
+  body{
+    background:#fff;
+  }
+
+  .actions{
+    display:none !important;
+  }
+
+  .card,.header{
+    box-shadow:none;
+  }
+
+  input{
+    border:0;
+  }
+
+  .header{
+    color:#000;
+    background:#fff;
+  }
+
+  .readonly{
+    background:#fff !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Semester selection homepage -->
+
+<div id="semesterChooser" class="semester-landing">
+
+  <div class="landing-glow glow-one"></div>
+  <div class="landing-glow glow-two"></div>
+
+  <div class="landing-content">
+
+    <div class="dept-mark">
+      <span class="atom-icon">⚛</span>
+      <span>كلية العلوم - جامعة القاهرة <i>•</i> قسم الفيزياء</span>
+    </div>
+
+    <div class="landing-heading">
+
+      <div class="eyebrow">
+        PHYSICS DEPARTMENT
+        <span></span>
+        TA HOURS CALCULATOR
+      </div>
+
+      <h1>
+        حساب ساعات<br>
+        <em>الهيئة المعاونة</em>
+      </h1>
+
+      <p>
+        حساب وتنظيم الساعات العملية<br>
+        اختر الفصل الدراسي للبدء في إعداد النتائج.
+      </p>
+
+    </div>
+
+    <div class="semester-cards">
+
+      <button class="semester-card first" onclick="selectSemester(1)">
+
+        <span class="card-number">(1) SEMESTER</span>
+        <span class="semester-symbol">Ⅰ</span>
+
+        <span class="semester-title">الفصل الدراسي الأول</span>
+        <span class="semester-sub">Fall</span>
+
+        <span class="card-action">
+          حساب الساعات <b>←</b>
+        </span>
+
+      </button>
+
+      <button class="semester-card second" onclick="selectSemester(2)">
+
+        <span class="card-number">(2) SEMESTER</span>
+        <span class="semester-symbol">Ⅱ</span>
+
+        <span class="semester-title">الفصل الدراسي الثاني</span>
+        <span class="semester-sub">Spring</span>
+
+        <span class="card-action">
+          حساب الساعات <b>←</b>
+        </span>
+
+      </button>
+
+    </div>
+
+    <div class="landing-footer">
+      <span class="footer-line"></span>
+      <span>نظام حساب الساعات العملية للهيئة المعاونة</span>
+      <span class="footer-line"></span>
+    </div>
+
+  </div>
+
+  <!-- Department head: bottom left -->
+
+  <div class="landing-president">
+    <div class="president-title">
+      رئيس مجلس القسم
+    </div>
+    <div class="president-name">
+      أ.د/ منال مكرم سعد
+    </div>
+  </div>
+
+</div>
+
+<!-- Calculator application -->
+
+<div id="calcApp" style="display:none;">
+
+  <div class="container">
+
+    <div class="header">
+      <h1>
+        حساب ساعات الهيئة المعاونة - قسم الفيزياء -
+        <span id="semesterTitle"></span>
+      </h1>
+    </div>
+
+    <div class="card">
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>المستوى</th>
+              <th>المعامل</th>
+              <th>عدد المعامل أسبوعياً</th>
+              <th>ساعات المعمل الواحد</th>
+              <th>الهيئة المعاونة في المعمل الواحد</th>
+              <th>ساعات المعمل الكلية</th>
+            </tr>
+          </thead>
+
+          <tbody id="tbody"></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+    <div class="card">
+
+      <h2>النتائج النهائية</h2>
+
+      <div class="results">
+
+        <div class="result">
+          <div class="label">عدد الهيئة المعاونة الكلي</div>
+
+          <input
+            type="number"
+            id="staffInput"
+            value="28"
+            min="1"
+            step="1"
+            oninput="calc()"
+          >
+        </div>
+
+        <div class="result">
+          <div class="label">عدد الساعات الكلي</div>
+          <div class="value" id="total">0</div>
+        </div>
+
+        <div class="result">
+          <div class="label">عدد ساعات الفرد الواحد</div>
+          <div class="value" id="perPerson">0</div>
+        </div>
+
+        <div class="result">
+          <div class="label">تقريب الساعات</div>
+
+          <input
+            type="number"
+            id="roundedInput"
+            value="22"
+            min="0"
+            step="1"
+            oninput="calc()"
+          >
+        </div>
+
+        <div class="result">
+          <div class="label">فرق الساعات</div>
+          <div class="value" id="difference">0</div>
+        </div>
+
+      </div>
+
+      <div class="department-head">
+
+        <div class="title">
+          رئيس مجلس القسم
+        </div>
+
+        <div class="name">
+          أ.د/ منال مكرم سعد
+        </div>
+
+      </div>
+
+      <!-- All action buttons at the bottom -->
+
+      <div class="actions">
+
+        <button onclick="window.print()">
+          طباعة النتائج
+        </button>
+
+        <button class="reset" onclick="resetData()">
+          إرجاع القيم الأصلية
+        </button>
+
+        <button class="back" onclick="backToSemester()">
+          العودة لاختيار الفصل الدراسي
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const rowsFirst = [
+  {level:"المستوى الأول - ترم أول",lab:"ف101",e:25,f:2,g:4},
+  {level:"المستوى الأول - ترم ثاني",lab:"ف102",e:0,f:2,g:4},
+  {level:"المستوى الثاني - ترم أول",lab:"ف201",e:10,f:4,g:4},
+  {level:"المستوى الثاني - ترم ثاني",lab:"ف202",e:0,f:4,g:4},
+  {level:"المستوى الثالث - منفرد ترم أول",lab:"ف303",e:1,f:6,g:3},
+  {level:"المستوى الثالث - مزدوج ترم أول",lab:"ف301",e:8,f:4,g:3},
+  {level:"المستوى الثالث - منفرد ترم ثاني",lab:"ف304",e:0,f:6,g:3},
+  {level:"المستوى الثالث - مزدوج ترم ثاني",lab:"ف302",e:0,f:4,g:3},
+  {level:"المستوى الرابع - سوليد منفرد",lab:"ف403",e:1,f:6,g:2},
+  {level:"المستوى الرابع - نووية منفرد",lab:"ف404",e:0,f:6,g:2},
+  {level:"المستوى الرابع - سوليد مزدوج",lab:"ف402",e:3,f:4,g:2},
+  {level:"المستوى الرابع - نووية مزدوج",lab:"ف401",e:3,f:4,g:2},
+  {level:"++C",lab:"ف245",e:4,f:2,g:2},
+  {level:"كمبيوتر - منفرد",lab:"ف247",e:1,f:2,g:2},
+  {level:"السكاشن",lab:"-",e:42,f:2,g:1},
+  {level:"الإرشاد الأكاديمي",lab:"-",e:1,f:2,g:11}
+];
+
+const rowsSecond = [
+  {level:"المستوى الأول - ترم أول",lab:"ف101",e:0,f:2,g:4},
+  {level:"المستوى الأول - ترم ثاني",lab:"ف102",e:25,f:2,g:4},
+  {level:"المستوى الثاني - ترم أول",lab:"ف201",e:0,f:4,g:4},
+  {level:"المستوى الثاني - ترم ثاني",lab:"ف202",e:10,f:4,g:4},
+  {level:"المستوى الثالث - منفرد ترم أول",lab:"ف303",e:0,f:6,g:3},
+  {level:"المستوى الثالث - مزدوج ترم أول",lab:"ف301",e:0,f:4,g:3},
+  {level:"المستوى الثالث - منفرد ترم ثاني",lab:"ف304",e:1,f:6,g:3},
+  {level:"المستوى الثالث - مزدوج ترم ثاني",lab:"ف302",e:8,f:4,g:3},
+  {level:"المستوى الرابع - سوليد منفرد",lab:"ف403",e:0,f:6,g:2},
+  {level:"المستوى الرابع - نووية منفرد",lab:"ف404",e:1,f:6,g:2},
+  {level:"المستوى الرابع - سوليد مزدوج",lab:"ف402",e:3,f:4,g:2},
+  {level:"المستوى الرابع - نووية مزدوج",lab:"ف401",e:3,f:4,g:2},
+  {level:"++C",lab:"ف245",e:4,f:2,g:2},
+  {level:"كمبيوتر - منفرد",lab:"ف247",e:0,f:2,g:2},
+  {level:"السكاشن",lab:"-",e:42,f:2,g:1},
+  {level:"الإرشاد الأكاديمي",lab:"-",e:1,f:2,g:11}
+];
+
+let rows = [];
+let original = [];
+
+function selectSemester(term){
+
+  rows = JSON.parse(
+    JSON.stringify(term === 1 ? rowsFirst : rowsSecond)
+  );
+
+  original = JSON.parse(JSON.stringify(rows));
+
+  document.getElementById("semesterTitle").textContent =
+    term === 1 ? "الفصل الدراسي الأول" : "الفصل الدراسي الثاني";
+
+  document.getElementById("semesterChooser").style.display = "none";
+  document.getElementById("calcApp").style.display = "block";
+
+  build();
+}
+
+function backToSemester(){
+
+  document.getElementById("calcApp").style.display = "none";
+  document.getElementById("semesterChooser").style.display = "flex";
+
+}
+
+function build(){
+
+  const tbody = document.getElementById("tbody");
+  tbody.innerHTML = "";
+
+  rows.forEach((r,i)=>{
+
+    const tr = document.createElement("tr");
+
+    if(r.level){
+      tr.className = "group";
+    }
+
+    tr.innerHTML = `
+      <td>${r.level}</td>
+      <td>${r.lab}</td>
+
+      <td>
+        <input type="number" step="any"
+        value="${r.e}" data-i="${i}" data-k="e">
+      </td>
+
+      <td>
+        <input type="number" step="any"
+        value="${r.f}" data-i="${i}" data-k="f"
+        class="readonly" readonly tabindex="-1">
+      </td>
+
+      <td>
+        <input type="number" step="any"
+        value="${r.g}" data-i="${i}" data-k="g">
+      </td>
+
+      <td class="calc" id="h${i}">0</td>
+    `;
+
+    tbody.appendChild(tr);
+
+  });
+
+  document.querySelectorAll(
+    "input[data-k='e'],input[data-k='g']"
+  ).forEach(x=>x.addEventListener("input",calc));
+
+  calc();
+}
+
+function val(i,k){
+
+  const x = document.querySelector(
+    `input[data-i="${i}"][data-k="${k}"]`
+  );
+
+  return Number(x.value) || 0;
+
+}
+
+function fmt(x){
+
+  if(Math.abs(x-Math.round(x))<1e-10){
+    return String(Math.round(x));
+  }
+
+  return x.toFixed(4).replace(/0+$/,"").replace(/\.$/,"");
+
+}
+
+function calc(){
+
+  let total = 0;
+
+  rows.forEach((r,i)=>{
+
+    const h = val(i,"e") * val(i,"f") * val(i,"g");
+
+    document.getElementById("h"+i).textContent = fmt(h);
+
+    total += h;
+
+  });
+
+  const staff =
+    Number(document.getElementById("staffInput").value) || 0;
+
+  const roundedHours =
+    Number(document.getElementById("roundedInput").value) || 0;
+
+  const per = staff > 0 ? total/staff : 0;
+
+  const difference = (roundedHours*staff)-total;
+
+  document.getElementById("total").textContent = fmt(total);
+  document.getElementById("perPerson").textContent = fmt(per);
+  document.getElementById("difference").textContent = fmt(difference);
+
+}
+
+function resetData(){
+
+  rows.splice(
+    0,
+    rows.length,
+    ...JSON.parse(JSON.stringify(original))
+  );
+
+  document.getElementById("staffInput").value = 28;
+  document.getElementById("roundedInput").value = 22;
+
+  build();
+
+}
+
+</script>
+
+</body>
+</html>
